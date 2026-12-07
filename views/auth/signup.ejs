@@ -1,0 +1,184 @@
+<%- include('../partials/head')%>
+<body class="bg-gradient-to-br from-red-50 via-white to-orange-50 min-h-screen font-sans text-gray-800">
+  <%- include('../partials/nav') %>
+
+  <main class="flex items-center justify-center px-4 py-12 sm:py-16">
+    <div class="w-full max-w-lg">
+
+      <!-- Heading -->
+      <header class="text-center mb-8">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-400 shadow-lg shadow-red-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
+          Join <span class="text-red-400">Airbnb</span>
+        </h1>
+        <p class="mt-2 text-gray-500">Create your account to get started</p>
+      </header>
+
+      <!-- Card -->
+      <div class="bg-white border border-gray-100 rounded-3xl shadow-xl shadow-gray-200/60 p-8">
+        <form id="signupForm" action="/signup" method="POST" class="flex flex-col gap-5">
+        <%-include('../partials/error') %>
+
+          <!-- First name + Last name -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1.5">First name</label>
+              <input
+                id="firstName"
+                type="text"
+                placeholder="First name"
+                name="firstName"
+                value="<%= oldInput.firstName ? oldInput.firstName : ''%>"
+                autocomplete="given-name"
+                class="w-full border border-gray-300 rounded-full px-5 py-3 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
+                required>
+            </div>
+            <div>
+              <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1.5">Last name</label>
+              <input
+                id="lastName"
+                type="text"
+                placeholder="Last name"
+                name="lastName"
+                value="<%= oldInput.lastName ? oldInput.lastName : ''%>"
+                autocomplete="family-name"
+                class="w-full border border-gray-300 rounded-full px-5 py-3 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-red-400 transition">
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                name="email"
+                value="<%= oldInput.email ? oldInput.email : ''%>"
+                autocomplete="email"
+                class="w-full border border-gray-300 rounded-full pl-12 pr-5 py-3 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
+                required>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </span>
+              <input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                name="password"
+                autocomplete="new-password"
+                class="w-full border border-gray-300 rounded-full pl-12 pr-5 py-3 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
+                required>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div>
+            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1.5">Confirm password</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </span>
+              <input
+                id="confirmPassword"
+                type="password"
+                placeholder="Re-enter your password"
+                name="confirmPassword"
+                autocomplete="new-password"
+                class="w-full border border-gray-300 rounded-full pl-12 pr-5 py-3 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
+                required>
+            </div>
+          </div>
+
+          <!-- User Type -->
+          <fieldset>
+            <legend class="block text-sm font-medium text-gray-700 mb-1.5">I want to join as</legend>
+            <div class="grid grid-cols-2 gap-3">
+
+              <label class="cursor-pointer">
+               <input type="radio" name="userType" value="guest" class="peer sr-only" <%=(!oldInput.userType || oldInput.userType === "guest") ? 'checked' :'' %> required>
+                <div class="flex flex-col items-center gap-1 rounded-2xl border border-gray-300 px-4 py-3 text-center text-gray-600 transition
+                            hover:border-red-300
+                            peer-checked:border-red-400 peer-checked:bg-red-50 peer-checked:text-red-500 peer-checked:ring-2 peer-checked:ring-red-400
+                            peer-focus-visible:ring-2 peer-focus-visible:ring-red-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 7v12m14-12v12M3 19h18M7 11h4v4H7z" />
+                  </svg>
+                  <span class="font-semibold">Guest</span>
+                  <span class="text-xs text-gray-400">Book stays</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="userType" value="host" class="peer sr-only" <%=(oldInput.userType === "host") ? 'checked' :'' %> required>
+                <div class="flex flex-col items-center gap-1 rounded-2xl border border-gray-300 px-4 py-3 text-center text-gray-600 transition
+                            hover:border-red-300
+                            peer-checked:border-red-400 peer-checked:bg-red-50 peer-checked:text-red-500 peer-checked:ring-2 peer-checked:ring-red-400
+                            peer-focus-visible:ring-2 peer-focus-visible:ring-red-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3v-6h6v6h3a1 1 0 001-1V10" />
+                  </svg>
+                  <span class="font-semibold">Host</span>
+                  <span class="text-xs text-gray-400">List your place</span>
+                </div>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <!-- Terms and conditions -->
+          <label class="flex items-start gap-3 cursor-pointer text-sm text-gray-600">
+            <input
+              type="checkbox"
+              name="terms"
+              class="mt-0.5 h-5 w-5 rounded border-gray-300 text-red-400 focus:ring-red-400 cursor-pointer"
+              required>
+            <span>
+              I agree to the
+              <a href="/terms" class="font-medium text-red-400 hover:text-red-500 hover:underline">Terms and Conditions</a>
+            </span>
+          </label>
+
+          <!-- Submit -->
+          <input
+            type="submit"
+            value="Sign up"
+            class="mt-2 w-full bg-red-400 hover:bg-red-500 active:scale-[0.98] text-white font-semibold px-6 py-3 rounded-full shadow-lg shadow-red-200 cursor-pointer transition transform focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2" />
+
+          <!-- Login link -->
+          <p class="text-center text-sm text-gray-500">
+            Already have an account?
+            <a href="/login" class="font-medium text-red-400 hover:text-red-500 hover:underline">Sign in</a>
+          </p>
+
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  
+
+</body>
+</html>

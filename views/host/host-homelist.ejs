@@ -1,0 +1,101 @@
+<%- include('../partials/head')%>
+<body class="bg-gray-50 min-h-screen font-sans text-gray-800">
+
+  <%- include('../partials/nav') %>
+
+  <header class="max-w-3xl mx-auto px-6 py-12 text-center">
+    <h1 class="text-red-400 text-4xl font-bold mb-4">Welcome to airbnb</h1>
+    <h2 class="text-xl text-gray-600 mb-8">This is the host resistered home page</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+  <% resisterHomes.forEach(home => { %>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100
+                hover:shadow-xl hover:-translate-y-1 transition duration-300">
+
+      <!-- Image -->
+      <div class="h-52 bg-gray-100 overflow-hidden">
+        <% if (home.photo) { %>
+          <img
+            src="<%= home.photo %>"
+            alt="<%= home.housename %>"
+            class="w-full h-full object-cover hover:scale-105 transition duration-300"
+          >
+        <% } else { %>
+          <div class="w-full h-full flex items-center justify-center text-gray-400">
+            <span class="text-5xl">🏠</span>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Card Content -->
+      <div class="p-6">
+
+        <!-- House Name -->
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">
+          <%= home.housename %>
+        </h2>
+
+        <!-- Location -->
+        <div class="flex items-center text-gray-500 mb-4">
+          <span class="mr-2">📍</span>
+          <span><%= home['location'] %></span>
+        </div>
+
+        <!-- Price + Rating -->
+        <div class="flex items-center justify-between">
+
+          <!-- Price -->
+          <div>
+            <p class="text-gray-400 text-sm">Price per night</p>
+            <p class="text-xl font-bold text-red-500">
+              ₹<%= home['price'] %>
+              <span class="text-sm text-gray-400 font-normal">/night</span>
+            </p>
+          </div>
+
+          <!-- Rating -->
+          <div class="bg-yellow-50 px-3 py-2 rounded-xl">
+            <span class="text-yellow-500">⭐</span>
+            <span class="font-bold text-gray-700">
+              <%= home.rating %>
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Button -->
+        <button
+          class="w-full mt-5 bg-red-500 hover:bg-red-600 text-white
+                 font-semibold py-3 rounded-xl transition">
+          View Details
+        </button>
+        
+       <div class="flex items-center gap-3 m-2">
+            <a href="/host/edit-home/<%=home._id%>?editing=true"
+               class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg shadow-sm transition duration-200 ">
+               Edit
+            </a>
+
+          <form action="/host/delete-home/<%=home._id%>" method="POST">
+             <button
+               class="bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-2 rounded-lg shadow-sm transition duration-200">
+              Delete
+           </button>
+          </form>
+          
+        </div>
+
+
+      </div>
+      
+
+    </div>
+
+  <% }) %>
+
+</div>
+  </header>
+
+</body>
+</html>

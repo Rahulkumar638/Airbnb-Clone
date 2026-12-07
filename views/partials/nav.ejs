@@ -1,0 +1,84 @@
+<header class="sticky top-0 z-50 bg-gradient-to-r from-red-500 to-red-400 text-white shadow-lg">
+  <nav class="container mx-auto px-4 py-3">
+    <ul class="flex flex-wrap items-center gap-1.5">
+
+      <!-- Brand -->
+      <li class="mr-3">
+        <a
+          href="/"
+          class="<%= currentPage === 'index' ? 'bg-white text-red-500 shadow-sm' : 'hover:bg-white/20' %> inline-block py-2 px-4 rounded-full text-xl font-extrabold tracking-tight transition duration-300"
+          >airBnB</a
+        >
+      </li>
+
+      <% if (isLoggedIn) { %>
+        <% if(user && user.userType === 'guest') { %>
+            <li>
+              <a href="/store/homes"
+                 class="<%= currentPage === 'home-list' ? 'bg-white text-red-500 shadow-sm' : 'text-white/90 hover:bg-white/20 hover:text-white' %> inline-block py-2 px-4 rounded-full text-sm font-medium transition duration-300"
+              >Home-list</a>
+            </li>
+
+            <li>
+              <a
+                href="/store/bookings"
+                class="<%= currentPage === 'bookings' ? 'bg-white text-red-500 shadow-sm' : 'text-white/90 hover:bg-white/20 hover:text-white' %> inline-block py-2 px-4 rounded-full text-sm font-medium transition duration-300"
+              >Bookings</a>
+            </li>
+
+            <li>
+              <a
+                href="/store/favourites"
+                class="<%= currentPage === 'favourites' ? 'bg-white text-red-500 shadow-sm' : 'text-white/90 hover:bg-white/20 hover:text-white' %> inline-block py-2 px-4 rounded-full text-sm font-medium transition duration-300"
+              >favourites</a>
+            </li>
+
+        
+        <% } else {%>
+          <li>
+            <a
+              href="/host/host-homelist"
+              class="<%= currentPage === 'host-homelist' ? 'bg-white text-red-500 shadow-sm' : 'text-white/90 hover:bg-white/20 hover:text-white' %> inline-block py-2 px-4 rounded-full text-sm font-medium transition duration-300"
+            >host-homelist</a>
+          </li>
+
+          <li>
+            <a
+              href="/host/add-home"
+              class="<%= currentPage === 'add-home' ? 'bg-white text-red-500 shadow-sm' : 'text-white/90 hover:bg-white/20 hover:text-white' %> inline-block py-2 px-4 rounded-full text-sm font-medium transition duration-300"
+            >Add Home</a>
+          </li>
+
+        <%}%>
+      <% } %>
+  
+
+      <% if(!isLoggedIn) {%>
+      <li class="md:ml-auto">
+        <a
+          href="/signup"
+          class="<%= currentPage === 'signup' ? 'bg-white text-red-500 shadow-sm' : 'text-white/90 hover:bg-white/20 hover:text-white' %> inline-block py-2 px-4 rounded-full text-sm font-medium transition duration-300"
+          >Sign-up</a
+        >
+      </li>
+      <li>
+        <a
+          href="/login"
+          class="<%= currentPage === 'login' ? 'bg-white text-red-500 shadow-sm' : 'border border-white/70 hover:bg-white hover:text-red-500' %> inline-block py-2 px-5 rounded-full text-sm font-semibold transition duration-300"
+          >Login</a
+        >
+      </li>
+
+      <% } else {%>
+      <li class="md:ml-auto">
+        <form action="/logout" method="POST">
+          <button
+            type="submit"
+            class="border border-white/70 hover:bg-white hover:text-red-500 py-2 px-5 rounded-full text-sm font-semibold cursor-pointer transition duration-300">Logout</button>
+        </form>
+      </li>
+      <%}%>
+
+    </ul>
+  </nav>
+</header> 
